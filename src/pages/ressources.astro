@@ -1,0 +1,98 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Espace Ressources & Étudiants | L'Écho du Bloc">
+  <main class="max-w-4xl mx-auto px-6 py-16 text-slate-100">
+    
+    <!-- Bouton Retour à l'accueil -->
+    <div class="mb-8">
+      <a href="/" class="inline-flex items-center gap-2 text-sm font-medium text-emerald-400 hover:text-emerald-300 transition-colors group">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="w-4 h-4 transform group-hover:-translate-x-1 transition-transform">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18" />
+        </svg>
+        Retour à l'accueil
+      </a>
+    </div>
+
+    <!-- En-tête -->
+    <header class="mb-16 text-center">
+      <h1 class="text-3xl md:text-4xl font-extrabold mb-4 tracking-tight">
+        La Boîte à Outils du <span class="text-emerald-400">Bloc</span>
+      </h1>
+      <p class="text-slate-400 text-lg italic">
+        Fiches mémos, guides de stage et ressources pour les soignants d'aujourd'hui et de demain.
+      </p>
+      <div class="h-1 w-20 bg-emerald-400 mx-auto mt-6 rounded-full"></div>
+    </header>
+
+    <!-- Grille des Ressources -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+      
+      <!-- Carte 1 : Guides de Stage -->
+      <div class="bg-slate-900/50 border border-slate-800 rounded-xl p-6 hover:border-emerald-500/50 transition-colors flex flex-col justify-between">
+        <div>
+          <div class="flex items-center gap-3 mb-4">
+            <span class="p-2 bg-emerald-500/10 text-emerald-400 rounded-lg font-bold text-sm">01</span>
+            <h2 class="text-xl font-bold tracking-wide">Réussir son Stage au Bloc</h2>
+          </div>
+          <p class="text-slate-300 text-base leading-relaxed text-justify mb-4">
+            Le premier jour au bloc peut être intimidant. Retrouvez mes conseils pratiques pour appréhender l'environnement, comprendre votre rôle d'étudiant, et valider vos compétences de stage en toute sérénité sans vous laisser submerger par le stress.
+          </p>
+        </div>
+        <span class="text-sm font-semibold text-emerald-400 mt-2 italic">Bientôt disponible...</span>
+      </div>
+
+      <!-- Carte 2 : Fiches Mémos -->
+      <div class="bg-slate-900/50 border border-slate-800 rounded-xl p-6 hover:border-emerald-500/50 transition-colors flex flex-col justify-between">
+        <div>
+          <div class="flex items-center gap-3 mb-4">
+            <span class="p-2 bg-emerald-500/10 text-emerald-400 rounded-lg font-bold text-sm">02</span>
+            <h2 class="text-xl font-bold tracking-wide">Fiches Intra & Per-Opératoires</h2>
+          </div>
+          <p class="text-slate-300 text-base leading-relaxed text-justify mb-4">
+            Des fiches synthétiques pour réviser l'essentiel : les grands principes du lavage chirurgical des mains, la chronologie réglementaire de la Check-List de sécurité de la HAS, ou encore la gestion rigoureuse d'un temps septique.
+          </p>
+        </div>
+        <span class="text-sm font-semibold text-emerald-400 mt-2 italic">Bientôt disponible...</span>
+      </div>
+
+      <!-- Carte 3 : Les Métiers du Bloc -->
+      <div class="bg-slate-900/50 border border-slate-800 rounded-xl p-6 hover:border-emerald-500/50 transition-colors flex flex-col justify-between">
+        <div>
+          <div class="flex items-center gap-3 mb-4">
+            <span class="p-2 bg-emerald-500/10 text-emerald-400 rounded-lg font-bold text-sm">03</span>
+            <h2 class="text-xl font-bold tracking-wide">Orientation & Spécialisation</h2>
+          </div>
+          <p class="text-slate-300 text-base leading-relaxed text-justify mb-4">
+            Quelle est la différence concrète entre un IBODE et un IADE au quotidien ? Comment se déroule la formation de spécialisation en école ? Découvrez des fiches métiers complètes pour éclairer votre futur parcours professionnel.
+          </p>
+        </div>
+        <span class="text-sm font-semibold text-emerald-400 mt-2 italic">Bientôt disponible...</span>
+      </div>
+
+      <!-- Carte 4 : Liens & Lectures -->
+      <div class="bg-slate-900/50 border border-slate-800 rounded-xl p-6 hover:border-emerald-500/50 transition-colors flex flex-col justify-between">
+        <div>
+          <div class="flex items-center gap-3 mb-4">
+            <span class="p-2 bg-emerald-500/10 text-emerald-400 rounded-lg font-bold text-sm">04</span>
+            <h2 class="text-xl font-bold tracking-wide">Lectures & Liens Utiles</h2>
+          </div>
+          <p class="text-slate-300 text-base leading-relaxed text-justify mb-4">
+            Ma sélection de livres de référence indispensables en chirurgie, de revues scientifiques de soins, et les liens directs vers les organismes officiels de référence (HAS, UNAIBODE...) pour sourcer vos travaux ou TFE.
+          </p>
+        </div>
+        <span class="text-sm font-semibold text-emerald-400 mt-2 italic">Bientôt disponible...</span>
+      </div>
+
+    </div>
+
+    <!-- Note de bas de page -->
+    <div class="mt-16 p-6 border border-slate-800 bg-slate-950/30 rounded-xl text-center">
+      <p class="text-slate-400 italic text-justify text-sm">
+        <strong>Note au lecteur :</strong> Les ressources de cette boîte à outils sont progressivement rédigées et mises en ligne en fonction du rythme des programmations opératoires et de mes gardes à l'hôpital. N'hésitez pas à revenir régulièrement ou à me soumettre vos idées de fiches mémos !
+      </p>
+    </div>
+
+  </main>
+</Layout>

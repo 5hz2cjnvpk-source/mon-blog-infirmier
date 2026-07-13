@@ -1,0 +1,123 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+// Liste complète et fusionnée du lexique
+const motsLexique = [
+  {
+    terme: "Aide Opératoire",
+    definition: "Le professionnel (interne, autre chirurgien ou IBODE spécifiquement formé) qui assiste directement le chirurgien dans son geste : il tient les écarteurs pour rendre le site visible, aspire le sang, coupe les fils et participe à la suture."
+  },
+  {
+    terme: "Ancillaire",
+    definition: "C'est la \"boîte à outils\" sur-mesure d'une intervention spécifique, le plus souvent en orthopédie. Un ancillaire de prothèse de hanche, par exemple, contient tous les guides de coupe, les râpes et les instruments d'essai uniques créés par le fabricant pour poser cet implant précis."
+  },
+  {
+    terme: "Asepsie",
+    definition: "Méthode préventive qui consiste à empêcher l'introduction de micro-organismes (bactéries, virus) dans l'organisme ou sur une zone stérile. C'est le pilier absolu de la sécurité au bloc opératoire."
+  },
+  {
+    terme: "Bistouri Électrique (ou unité d'électrochirurgie)",
+    definition: "Un appareil qui utilise des courants électriques à haute fréquence pour couper les tissus ou pour brûler les petits vaisseaux sanguins afin d'arrêter le saignement (l'hémostase). On utilise le mode monopolaire (le courant traverse le corps jusqu'à une plaque collée sur le patient) ou bipolaire (le courant reste confiné entre les deux pointes d'une pince fine, idéal pour la microchirurgie)."
+  },
+  {
+    terme: "Boîte de Base",
+    definition: "Le set d'instruments standards présent dans presque toutes les interventions. Elle contient la \"grammaire élémentaire\" de la chirurgie : bistouris, ciseaux, pinces à disséquer, pinces hémostatiques (comme la célèbre pince de Halsted ou de Kelly) et porte-aiguilles."
+  },
+  {
+    terme: "Casaque",
+    definition: "La blouse stérile hautement protectrice enfilée par l'instrumentiste et les chirurgiens après le lavage des mains. Elle imperméabilise le corps du soignant pour éviter que ses propres bactéries ne migrent vers le patient, et le protège des projections de fluides."
+  },
+  {
+    terme: "Champ stérile",
+    definition: "Drapage technique imperméable et stérile disposé autour de la zone opératoire pour délimiter un espace totalement exempt de germes, où seuls l'instrumentiste et les chirurgiens peuvent interagir."
+  },
+  {
+    terme: "Circulant (ou \"Panseuse\")",
+    definition: "L'infirmier(e) qui évolue dans la zone non stérile. Il est le lien vital entre le champ stérile et le reste du monde. Il ouvre les consommables, configure les machines, remplit le dossier informatique et veille à la sécurité globale de la salle. Note historique : le terme \"panseuse\" est hérité du temps où les religieuses pansaient les plaies, mais il est aujourd'hui supplanté par celui de circulant."
+  },
+  {
+    terme: "Cœlioscopie (ou Laparoscopie)",
+    definition: "Technique de chirurgie mini-invasive. Au lieu d'ouvrir largement l'abdomen (ce qu'on appelle une laparotomie), le chirurgien gonfle la cavité avec du gaz carbonique (CO₂), introduit une mini-caméra et travaille à l'aide de longs instruments fins à travers de petites incisions de quelques millimètres."
+  },
+  {
+    terme: "Comptage",
+    definition: "Le protocole de sécurité le plus strict du bloc. L'instrumentiste et le circulant comptent ensemble, à voix haute, chaque compresse, aiguille et instrument avant l'incision, pendant la chirurgie, et juste avant la fermeture de la cavité. L'objectif : zéro corps étranger oublié."
+  },
+  {
+    terme: "Hémostase",
+    definition: "L'ensemble des manœuvres destinées à arrêter un saignement au cours de l'opération. Elle peut être thermique (bistouri électrique), mécanique (pose d'un clip, d'une ligature de fil, d'une pince) ou chimique (application de colles ou d'éponges hémostatiques)."
+  },
+  {
+    terme: "IBODE",
+    definition: "Infirmier(e) de Bloc Opératoire Diplômé(e) d'État. Soignant spécialisé ayant suivi une formation approfondie pour maîtriser les techniques chirurgicales, l'asepsie rigoureuse et la gestion des risques au bloc."
+  },
+  {
+    terme: "Instrumentiste",
+    definition: "L'infirmier(e) (souvent IBODE) qui a réalisé son lavage chirurgical et revêtu sa tenue stérile. Installé face au chirurgien au bord du champ opératoire, il gère la table d'instruments, anticipe les besoins techniques et garantit l'asepsie."
+  },
+  {
+    terme: "Per-opératoire",
+    definition: "Période de temps précise qui englobe toute la durée de l'intervention chirurgicale proprement dite, du premier coup de bistouri jusqu'à la fermeture de la peau."
+  },
+  {
+    terme: "Sas (de transfert)",
+    definition: "La frontière physique et microbiologique. C'est la zone étanche où s'effectue le passage du patient de son lit de service au brancard propre du bloc, et où l'équipe chirurgicale troque ses vêtements de ville contre la tenue de bloc (pyjama, calot, masque)."
+  },
+  {
+    terme: "Scialytique",
+    definition: "Ce n'est pas une simple lampe, c'est le soleil du bloc. Ce dôme lumineux suspendu au-dessus de la table d'opération est conçu avec un système optique complexe qui élimine les ombres portées. Même si le chirurgien place sa tête entre la source et le patient, la lumière contourne l'obstacle pour éclairer le site opératoire."
+  },
+  {
+    terme: "SSPI (Salle de Surveillance Post-Interventionnelle)",
+    definition: "Plus communément appelée \"salle de réveil\". C'est la zone de transition critique où les patients sont surveillés de très près par les équipes d'anesthésie immédiatement après l'intervention, jusqu'au retour de leurs fonctions vitales et à la stabilisation de la douleur."
+  },
+  {
+    terme: "Temps Septique",
+    definition: "Le moment critique d'une chirurgie où l'on ouvre un organe creux contenant naturellement des bactéries (l'estomac, le côlon, la trachée). À cet instant, le bloc change de rythme : on isole la zone, on utilise des instruments dédiés dits \"septiques\", et toute l'équipe change de gants et de champs une fois cette étape finie pour redevenir \"propre\"."
+  }
+];
+
+// Tri alphabétique entièrement automatisé
+const motsTries = motsLexique.sort((a, b) => a.terme.localeCompare(b.terme));
+---
+
+<Layout title="Le Lexique du Bloc | L'Écho du Bloc">
+  <main class="max-w-3xl mx-auto px-6 py-16 text-slate-100">
+    
+    <!-- Bouton Retour -->
+    <div class="mb-8">
+      <a href="/" class="inline-flex items-center gap-2 text-sm font-medium text-emerald-400 hover:text-emerald-300 transition-colors group">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="w-4 h-4 transform group-hover:-translate-x-1 transition-transform">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18" />
+        </svg>
+        Retour à l'accueil
+      </a>
+    </div>
+
+    <!-- En-tête -->
+    <header class="mb-16 text-center">
+      <h1 class="text-3xl md:text-4xl font-extrabold mb-4 tracking-tight">
+        Le <span class="text-emerald-400">Lexique du Bloc</span>
+      </h1>
+      <p class="text-slate-400 text-lg italic">
+        Le jargon des coulisses décodé pour vous.
+      </p>
+      <div class="h-1 w-20 bg-emerald-400 mx-auto mt-6 rounded-full"></div>
+    </header>
+
+    <!-- Liste dynamique des mots -->
+    <div class="space-y-8">
+      {motsTries.map((item) => (
+        <div class="border-b border-slate-800 pb-6 last:border-0">
+          <h2 class="text-xl font-bold text-emerald-400 mb-2 tracking-wide">
+            {item.terme}
+          </h2>
+          <p class="text-slate-300 text-base leading-relaxed text-justify">
+            {item.definition}
+          </p>
+        </div>
+      ))}
+    </div>
+
+  </main>
+</Layout>

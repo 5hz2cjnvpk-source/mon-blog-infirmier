@@ -1,0 +1,76 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Avertissement & Mentions Légales | L'Écho du Bloc">
+  <main class="max-w-3xl mx-auto px-6 py-16 text-slate-100">
+    
+    <!-- Bouton Retour à l'accueil -->
+    <div class="mb-8">
+      <a href="/" class="inline-flex items-center gap-2 text-sm font-medium text-emerald-400 hover:text-emerald-300 transition-colors group">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="w-4 h-4 transform group-hover:-translate-x-1 transition-transform">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18" />
+        </svg>
+        Retour à l'accueil
+      </a>
+    </div>
+
+    <!-- En-tête -->
+    <header class="mb-12 text-center">
+      <h1 class="text-3xl md:text-4xl font-extrabold mb-4 tracking-tight leading-tight">
+        Avertissement Médical &<br />
+        <span class="text-emerald-400">Mentions Légales</span>
+      </h1>
+      <div class="h-1 w-20 bg-emerald-400 mx-auto mt-6 rounded-full"></div>
+    </header>
+
+    <!-- Contenu -->
+    <div class="space-y-8 text-slate-300 text-base leading-relaxed">
+      
+      <!-- Section 1 : Disclaimer Médical -->
+      <section class="bg-slate-900/40 border border-slate-800 p-6 rounded-xl space-y-4">
+        <h2 class="text-xl font-bold text-emerald-400 flex items-center gap-2">
+          🩺 1. Avertissement Médical (Disclaimer)
+        </h2>
+        <p class="text-justify text-slate-200 font-medium">
+          Les informations et contenus publiés sur le site "L'Écho du Bloc" sont fournis exclusivement à des fins informatives, pédagogiques et culturelles. 
+        </p>
+        <p class="text-justify">
+          Bien que rédigés par un professionnel de santé fort d'une expérience de dix ans en milieu hospitalier, <strong>ces articles ne remplacent en aucun cas un avis médical professionnel, un diagnostic ou un traitement</strong>. 
+        </p>
+        <p class="text-justify">
+          Ne négligez jamais un avis médical et ne tardez pas à consulter un médecin en raison d’une information lue sur ce blog. En cas d’urgence médicale, contactez immédiatement le 15 ou le 112. L'auteur décline toute responsabilité quant à l'interprétation ou l'utilisation des informations présentées.
+        </p>
+      </section>
+
+      <!-- Section 2 : Secret Professionnel -->
+      <section class="space-y-3">
+        <h2 class="text-xl font-bold text-slate-100">🤫 2. Secret Professionnel & Anonymat</h2>
+        <p class="text-justify">
+          Conformément au Code de la santé publique et aux règles déontologiques strictes régissant la profession d'infirmier, aucun cas clinique présenté sur ce site ne permet d'identifier un patient. Les anecdotes, situations ou détails techniques sont systématiquement modifiés, romancés ou globalisés afin de garantir le respect absolu de l'anonymat des patients et le secret médical.
+        </p>
+        <p class="text-justify">
+          De même, afin de préserver la neutralité du service hospitalier, les établissements de santé au sein desquels l'auteur exerce ou a exercé ne sont jamais cités nommément.
+        </p>
+      </section>
+
+      <!-- Section 3 : Propriété Intellectuelle -->
+      <section class="space-y-3">
+        <h2 class="text-xl font-bold text-slate-100">📸 3. Propriété Intellectuelle</h2>
+        <p class="text-justify">
+          L'ensemble des textes, photographies, illustrations et schémas présents sur ce blog (sauf mention contraire explicite) sont la propriété exclusive de l'auteur de "L'Écho du Bloc". Toute reproduction, modification ou diffusion, même partielle, sans autorisation écrite préalable est strictement interdite.
+        </p>
+      </section>
+
+      <!-- Section 4 : Édition et Hébergement -->
+      <section class="space-y-3">
+        <h2 class="text-xl font-bold text-slate-100">💻 4. Édition et Hébergement</h2>
+        <p class="text-justify">
+          <strong>Propriétaire & Directeur de la publication :</strong> Rédigé de manière indépendante par [Ton Prénom/Pseudo]. Contact accessible via la page dédiée du site.<br />
+          <strong>Hébergement :</strong> [Ex: Vercel Inc. / Netlify / GitHub Pages - à adapter selon ton hébergeur].
+        </p>
+      </section>
+
+    </div>
+  </main>
+</Layout>

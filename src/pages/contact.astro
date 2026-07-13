@@ -1,0 +1,100 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Contact & Newsletter | L'Écho du Bloc">
+  <main class="max-w-4xl mx-auto px-6 py-16 text-slate-100">
+    
+    <!-- Bouton Retour à l'accueil -->
+    <div class="mb-8">
+      <a href="/" class="inline-flex items-center gap-2 text-sm font-medium text-emerald-400 hover:text-emerald-300 transition-colors group">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="w-4 h-4 transform group-hover:-translate-x-1 transition-transform">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18" />
+        </svg>
+        Retour à l'accueil
+      </a>
+    </div>
+
+    <!-- En-tête -->
+    <header class="mb-16 text-center">
+      <h1 class="text-3xl md:text-4xl font-extrabold mb-4 tracking-tight">
+        Entrer en <span class="text-emerald-400">Contact</span>
+      </h1>
+      <p class="text-slate-400 text-lg italic">
+        Une question, une suggestion ou simplement l'envie de partager votre expérience ? Les portes du bloc vous sont ouvertes.
+      </p>
+      <div class="h-1 w-20 bg-emerald-400 mx-auto mt-6 rounded-full"></div>
+    </header>
+
+    <!-- Grille principale : Contact + Newsletter -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+      
+      <!-- Colonne Formulaire (Prend 7/12 de l'espace) -->
+      <div class="lg:col-span-7 bg-slate-900/40 border border-slate-800 p-8 rounded-2xl">
+        <h2 class="text-xl font-bold text-slate-100 mb-6 tracking-wide flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          Envoyer un message
+        </h2>
+        
+        <form class="space-y-5">
+          <div>
+            <label for="name" class="block text-sm font-medium text-slate-400 mb-2">Nom ou Pseudonyme</label>
+            <input type="text" id="name" name="name" required class="w-full bg-slate-950 border border-slate-800 rounded-lg px-4 py-3 text-slate-100 placeholder-slate-600 focus:outline-none focus:border-emerald-500 transition-colors text-base" placeholder="Ex: Julien, ESI" />
+          </div>
+
+          <div>
+            <label for="email" class="block text-sm font-medium text-slate-400 mb-2">Adresse E-mail</label>
+            <input type="email" id="email" name="email" required class="w-full bg-slate-950 border border-slate-800 rounded-lg px-4 py-3 text-slate-100 placeholder-slate-600 focus:outline-none focus:border-emerald-500 transition-colors text-base" placeholder="votre@email.com" />
+          </div>
+
+          <div>
+            <label for="message" class="block text-sm font-medium text-slate-400 mb-2">Votre Message</label>
+            <textarea id="message" name="message" rows="5" required class="w-full bg-slate-950 border border-slate-800 rounded-lg px-4 py-3 text-slate-100 placeholder-slate-600 focus:outline-none focus:border-emerald-500 transition-colors text-base resize-none text-justify" placeholder="Écrivez votre message ici..."></textarea>
+          </div>
+
+          <button type="submit" class="w-full bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-bold py-3 px-6 rounded-lg transition-colors cursor-pointer shadow-lg shadow-emerald-500/10">
+            Transmettre le message
+          </button>
+        </form>
+      </div>
+
+      <!-- Colonne Newsletter & Infos (Prend 5/12 de l'espace) -->
+      <div class="lg:col-span-5 space-y-8">
+        
+        <!-- Bloc Newsletter -->
+        <div class="bg-gradient-to-br from-slate-900/80 to-slate-900/20 border border-slate-800 p-8 rounded-2xl relative overflow-hidden">
+          <div class="absolute -right-8 -bottom-8 text-emerald-500/5 pointer-events-none">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-32 h-32">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0l-7.5-4.615m19.5 0A2.25 2.25 0 0 0 19.5 4.5" />
+            </svg>
+          </div>
+
+          <h2 class="text-xl font-bold text-emerald-400 mb-3 tracking-wide">La Newsletter du Bloc</h2>
+          <p class="text-slate-300 text-sm leading-relaxed text-justify mb-6">
+            Ne manquez aucun rapport opératoire. Inscrivez-vous pour recevoir un e-mail discret directement dans votre boîte dès qu'un nouvel article de fond ou qu'un décodage de matériel est publié.
+          </p>
+
+          <form class="space-y-3">
+            <input type="email" required class="w-full bg-slate-950 border border-slate-800 rounded-lg px-4 py-3 text-slate-100 placeholder-slate-600 focus:outline-none focus:border-emerald-500 transition-colors text-sm" placeholder="votre@email.com" />
+            <button type="submit" class="w-full bg-slate-100 hover:bg-white text-slate-950 font-bold py-2.5 px-4 rounded-lg transition-colors cursor-pointer text-sm">
+              S'abonner aux articles
+            </button>
+          </form>
+        </div>
+
+        <!-- Bloc Confidentialité / Anonymat -->
+        <div class="p-6 border border-slate-800/60 bg-slate-950/20 rounded-xl">
+          <h3 class="text-sm font-semibold text-slate-200 mb-2 flex items-center gap-2">
+            🛡️ Secret professionnel & Respect
+          </h3>
+          <p class="text-slate-400 text-xs leading-relaxed text-justify">
+            En tant que soignant, je réponds personnellement à tous les messages durant mes moments de repos. Aucune donnée, nom ou adresse e-mail transmis ici ne sera partagé, revendu ou utilisé à d'autres fins que nos échanges. 
+          </p>
+        </div>
+
+      </div>
+
+    </div>
+
+  </main>
+</Layout>

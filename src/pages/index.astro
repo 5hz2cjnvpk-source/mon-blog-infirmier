@@ -1,0 +1,109 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../layouts/Layout.astro'; 
+
+const articles = await getCollection('articles');
+
+// Tri sécurisé (ne plante pas si la date est absente)
+const sortedArticles = articles.sort((a, b) => {
+  const dateA = a.data.pubDate ? new Date(a.data.pubDate).valueOf() : 0;
+  const dateB = b.data.pubDate ? new Date(b.data.pubDate).valueOf() : 0;
+  return dateB - dateA;
+});
+---
+
+<Layout title="L'Écho du Bloc - Média indépendant du bloc opératoire">
+  <main class="min-h-screen text-white bg-slate-950">
+    
+    <section class="relative pt-48 pb-24 md:pb-32 overflow-hidden flex flex-col items-center justify-center border-b border-slate-900">
+      <div class="absolute inset-0 bg-cover bg-center bg-no-repeat" style="background-image: url('/Gemini_Generated_Image_x4hrotx4hrotx4hr.png');"></div>
+      <div class="absolute inset-0 bg-gradient-to-b from-slate-950/90 via-slate-950/75 to-slate-950"></div>
+      
+      <header class="absolute top-0 inset-x-0 z-20 flex flex-col items-center pt-10 gap-6">
+        <a href="/" class="flex items-center gap-5 group select-none">
+          <div class="w-16 h-16 rounded-full border-2 border-emerald-400 flex items-center justify-center bg-slate-950/70 backdrop-blur-sm shadow-[0_0_22px_rgba(52,211,153,0.6),inset_0_0_12px_rgba(52,211,153,0.3)] transition-all duration-300 group-hover:scale-105">
+            <svg viewBox="0 0 100 100" class="w-11 h-11 drop-shadow-[0_2px_5px_rgba(0,0,0,0.7)]" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="metal-chrome" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#ffffff"/><stop offset="20%" stop-color="#e2e8f0"/><stop offset="40%" stop-color="#64748b"/><stop offset="60%" stop-color="#f8fafc"/><stop offset="80%" stop-color="#475569"/><stop offset="100%" stop-color="#cbd5e1"/></linearGradient>
+                <linearGradient id="tubing-3d" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#0f172a"/><stop offset="25%" stop-color="#334155"/><stop offset="50%" stop-color="#94a3b8"/><stop offset="75%" stop-color="#1e293b"/><stop offset="100%" stop-color="#020617"/></linearGradient>
+                <radialGradient id="pavilion-metal" cx="40%" cy="40%" r="60%"><stop offset="0%" stop-color="#ffffff"/><stop offset="20%" stop-color="#cbd5e1"/><stop offset="55%" stop-color="#475569"/><stop offset="85%" stop-color="#94a3b8"/><stop offset="100%" stop-color="#0f172a"/></radialGradient>
+              </defs>
+              <path d="M 31 35 C 31 46, 37 54, 43 57" fill="none" stroke="url(#metal-chrome)" stroke-width="3" stroke-linecap="round"/>
+              <path d="M 55 35 C 55 46, 49 54, 43 57" fill="none" stroke="url(#metal-chrome)" stroke-width="3" stroke-linecap="round"/>
+              <circle cx="31" cy="34" r="2.2" fill="#1e293b" stroke="#475569" stroke-width="0.5"/>
+              <circle cx="55" cy="34" r="2.2" fill="#1e293b" stroke="#475569" stroke-width="0.5"/>
+              <path d="M 32 43 C 36 45, 50 45, 54 43" fill="none" stroke="url(#metal-chrome)" stroke-width="1.2"/>
+              <path d="M 43 56 C 43 64, 33 75, 43 80 C 53 85, 58 68, 52 61 C 47 55, 55 63, 63 65" fill="none" stroke="url(#tubing-3d)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M 62 64 L 65 65" stroke="url(#metal-chrome)" stroke-width="3.5" stroke-linecap="round"/>
+              <circle cx="68" cy="66" r="8.5" fill="url(#metal-chrome)" stroke="#0f172a" stroke-width="0.5"/>
+              <circle cx="68" cy="66" r="6.8" fill="url(#pavilion-metal)"/>
+              <circle cx="66" cy="64" r="1.8" fill="#ffffff" opacity="0.5"/>
+            </svg>
+          </div>
+          <span class="font-serif text-3xl md:text-4xl tracking-wide text-white transition-colors duration-300">
+            <span class="text-emerald-400 drop-shadow-[0_0_15px_rgba(52,211,153,0.5)] font-medium">L'Écho</span> 
+            <span class="text-slate-100 drop-shadow-[0_0_10px_rgba(255,255,255,0.2)] font-light">du Bloc</span>
+          </span>
+        </a>
+        <nav class="flex items-center gap-6 text-[11px] font-semibold tracking-widest uppercase text-gray-400">
+          <a href="/" class="text-emerald-400 border-b border-emerald-400/50 pb-1 transition-colors">Accueil</a>
+          <a href="#publications" class="hover:text-white pb-1 transition-colors">Articles</a>
+		  <a href="/a-propos" class="hover:text-emerald-400 pb-1 transition-colors">À PROPOS</a>
+		  <a href="/lexique" class="hover:text-emerald-400 pb-1 transition-colors">LEXIQUE</a>
+		  <a href="/ressources" class="hover:text-emerald-400 pb-1 transition-colors">RESSOURCES</a>
+		  <a href="/contact" class="hover:text-emerald-400 pb-1 transition-colors">CONTACT</a>
+        </nav>
+      </header>
+
+      <div class="relative z-10 max-w-5xl mx-auto text-center px-4 mt-8">
+        <span class="inline-block px-3 py-1 text-[10px] font-semibold tracking-wider text-emerald-400 uppercase bg-emerald-950/80 rounded-full border border-emerald-500/30 mb-6 backdrop-blur-sm">
+          Média indépendant du bloc opératoire
+        </span>
+        <h1 class="text-4xl md:text-5xl font-bold tracking-tight mb-6 text-white drop-shadow-xl">
+          Le quotidien des soins, décrypté avec <br class="hidden md:inline"/>rigueur et passion.
+        </h1>
+      </div>
+    </section>
+
+    <section id="publications" class="max-w-6xl mx-auto px-4 py-20 scroll-mt-12">
+      <h2 class="text-xs font-bold tracking-widest text-gray-500 uppercase mb-10">Dernières publications</h2>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {sortedArticles.map((article) => (
+          <div class="flex flex-col justify-between overflow-hidden bg-slate-900/40 rounded-2xl border border-slate-800/80 backdrop-blur-sm shadow-xl hover:border-emerald-500/30 transition-all duration-300 group">
+            <div>
+              {article.data.image && (
+                <div class="h-48 w-full overflow-hidden border-b border-slate-800/60">
+                  <img src={article.data.image} alt={article.data.title} class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" />
+                </div>
+              )}
+              <div class="p-6">
+                <span class="inline-block px-2.5 py-0.5 text-[11px] font-medium text-emerald-400 bg-emerald-950/40 rounded-md border border-emerald-500/20 mb-4">
+                  {article.data.category}
+                </span>
+                <h3 class="text-xl font-bold text-white mb-3 line-clamp-2 group-hover:text-emerald-400 transition-colors duration-200">
+                  {article.data.title}
+                </h3>
+                <p class="text-gray-400 text-sm mb-2 line-clamp-3 leading-relaxed">
+                  {article.data.description}
+                </p>
+              </div>
+            </div>
+            <div class="flex items-center justify-between text-xs text-gray-500 p-6 pt-4 border-t border-slate-800/60">
+              <time>
+                {article.data.pubDate ? new Date(article.data.pubDate).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }) : "Date récente"}
+              </time>
+              <a href={`/articles/${article.id}`} class="text-emerald-400 hover:text-emerald-300 font-medium flex items-center gap-1 transition-colors">
+                Lire <span class="text-base">→</span>
+              </a>
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+	<footer class="mt-24 border-t border-slate-900 py-8 text-center text-xs text-slate-500">
+  <p>© 2026 L'Écho du Bloc. Tous droits réservés.</p>
+  <a href="/avertissement" class="hover:text-emerald-400 transition-colors mt-2 inline-block">Avertissement Médical & Mentions Légales</a>
+</footer>
+  </main>
+</Layout>
